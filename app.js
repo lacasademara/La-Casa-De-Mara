@@ -22,6 +22,7 @@ function llenarCategorias() {
 }
 
 function formatPrecio(n) {
+  if (n == null) return "Precio a consultar";
   return "$" + n.toLocaleString("es-CO");
 }
 
@@ -95,7 +96,8 @@ function abrirModal(p) {
   document.getElementById("modal-price").textContent = formatPrecio(p.precio);
   document.getElementById("modal-desc").textContent = p.descripcion;
 
-  const msg = encodeURIComponent(`Hola Maribel, quiero pedir: *${p.nombre}* (${formatPrecio(p.precio)})`);
+  const detalle = p.precio == null ? "" : ` (${formatPrecio(p.precio)})`;
+  const msg = encodeURIComponent(`Hola Maribel, quiero pedir: *${p.nombre}*${detalle}`);
   document.getElementById("modal-wa").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
 
   document.getElementById("modal").showModal();
