@@ -231,6 +231,7 @@ body {
 /* ── Modal ── */
 .modal {
   margin: auto;
+  color: var(--text);
   border: 1px solid rgba(212, 175, 106, 0.4);
   border-radius: 18px;
   background: var(--surface);
@@ -333,5 +334,6 @@ body {
   .card-body { padding: 12px 12px 14px; }
   .card-body h3 { font-size: 0.95rem; }
   .cat-title { font-size: 1.3rem; }
-  .controls input, .controls select { min-width: 0; padding: 9px 16px; }
+  .controls { flex-direction: column; }
+  .controls input, .controls select { width: 100%; min-width: 0; padding: 9px 16px; }
 }
