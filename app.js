@@ -1,0 +1,116 @@
+const WA_NUMBER = "50767505865"; // +507 6750-5865
+
+const CATEGORIAS = ["Joyas", "Oro", "Plata", "Acero", "Relojes"];
+
+function normalizar(texto) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
+function llenarCategorias() {
+  const select = document.getElementById("category");
+  const cats = [...new Set([...CATEGORIAS, ...PRODUCTOS.map(p => p.categoria)])];
+  cats.forEach(cat => {
+    const opt = document.createElement("option");
+    opt.value = cat;
+    opt.textContent = cat;
+    select.appendChild(opt);
+  });
+}
+
+function formatPrecio(n) {
+  return "$" + n.toLocaleString("es-CO");
+}
+
+function renderizar() {
+  const texto = normalizar(document.getElementById("search").value);
+  const cat = document.getElementById("category").value;
+
+  const filtrados = PRODUCTOS.filter(p => {
+    const coincideCat = cat === "todas" || p.categoria === cat;
+    const coincideTexto = texto === "" ||
+                          normalizar(p.nombre).includes(texto) ||
+                          normalizar(p.descripcion).includes(texto);
+    return coincideCat && coincideTexto;
+  });
+
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  if (filtrados.length === 0) {
+    const vacio = document.createElement("p");
+    vacio.className = "empty";
+    vacio.textContent = "No se encontraron productos.";
+    grid.appendChild(vacio);
+    return;
+  }
+
+  filtrados.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `${p.nombre}, ${formatPrecio(p.precio)}`);
+
+    const img = document.createElement("img");
+    img.src = p.imagen;
+    img.alt = p.nombre;
+    img.loading = "lazy";
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = p.categoria;
+
+    const nombre = document.createElement("h2");
+    nombre.textContent = p.nombre;
+
+    const precio = document.createElement("p");
+    precio.className = "price";
+    precio.textContent = formatPrecio(p.precio);
+
+    body.append(tag, nombre, precio);
+    card.append(img, body);
+
+    card.addEventListener("click", () => abrirModal(p));
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrirModal(p);
+      }
+    });
+    grid.appendChild(card);
+  });
+}
+
+function abrirModal(p) {
+  document.getElementById("modal-img").src = p.imagen;
+  document.getElementById("modal-img").alt = p.nombre;
+  document.getElementById("modal-title").textContent = p.nombre;
+  document.getElementById("modal-price").textContent = formatPrecio(p.precio);
+  document.getElementById("modal-desc").textContent = p.descripcion;
+
+  const msg = encodeURIComponent(`Hola Maribel, quiero pedir: *${p.nombre}* (${formatPrecio(p.precio)})`);
+  document.getElementById("modal-wa").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+
+  document.getElementById("modal").showModal();
+}
+
+document.getElementById("close-modal").addEventListener("click", () => {
+  document.getElementById("modal").close();
+});
+
+document.getElementById("modal").addEventListener("click", e => {
+  if (e.target === e.currentTarget) e.currentTarget.close();
+});
+
+document.getElementById("search").addEventListener("input", renderizar);
+document.getElementById("category").addEventListener("change", renderizar);
+
+llenarCategorias();
+renderizar();
