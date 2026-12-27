@@ -59,14 +59,40 @@ body {
 
 /* ── Grid ── */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
   padding: 24px;
 }
 
+.cat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cat-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.cat-title span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
 .empty {
-  grid-column: 1 / -1;
   text-align: center;
   color: var(--muted);
   padding: 40px;
@@ -114,7 +140,7 @@ body {
   letter-spacing: 0.04em;
 }
 
-.card-body h2 {
+.card-body h3 {
   font-size: 1rem;
   margin: 8px 0 4px;
 }

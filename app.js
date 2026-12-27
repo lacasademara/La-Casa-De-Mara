@@ -26,6 +26,45 @@ function formatPrecio(n) {
   return "$" + n.toLocaleString("es-CO");
 }
 
+function crearTarjeta(p) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `${p.nombre}, ${formatPrecio(p.precio)}`);
+
+  const img = document.createElement("img");
+  img.src = p.imagen;
+  img.alt = p.nombre;
+  img.loading = "lazy";
+
+  const body = document.createElement("div");
+  body.className = "card-body";
+
+  const tag = document.createElement("span");
+  tag.className = "tag";
+  tag.textContent = p.categoria;
+
+  const nombre = document.createElement("h3");
+  nombre.textContent = p.nombre;
+
+  const precio = document.createElement("p");
+  precio.className = "price";
+  precio.textContent = formatPrecio(p.precio);
+
+  body.append(tag, nombre, precio);
+  card.append(img, body);
+
+  card.addEventListener("click", () => abrirModal(p));
+  card.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      abrirModal(p);
+    }
+  });
+  return card;
+}
+
 function renderizar() {
   const texto = normalizar(document.getElementById("search").value);
   const cat = document.getElementById("category").value;
@@ -49,43 +88,28 @@ function renderizar() {
     return;
   }
 
-  filtrados.forEach(p => {
-    const card = document.createElement("article");
-    card.className = "card";
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `${p.nombre}, ${formatPrecio(p.precio)}`);
+  const cats = [...new Set([...CATEGORIAS, ...PRODUCTOS.map(p => p.categoria)])];
+  cats.forEach(c => {
+    const items = filtrados.filter(p => p.categoria === c);
+    if (items.length === 0) return;
 
-    const img = document.createElement("img");
-    img.src = p.imagen;
-    img.alt = p.nombre;
-    img.loading = "lazy";
+    const section = document.createElement("section");
+    section.className = "cat-section";
 
-    const body = document.createElement("div");
-    body.className = "card-body";
+    const titulo = document.createElement("h2");
+    titulo.className = "cat-title";
+    titulo.textContent = c;
 
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = p.categoria;
+    const contador = document.createElement("span");
+    contador.textContent = items.length === 1 ? "1 producto" : `${items.length} productos`;
+    titulo.appendChild(contador);
 
-    const nombre = document.createElement("h2");
-    nombre.textContent = p.nombre;
+    const cards = document.createElement("div");
+    cards.className = "cards";
+    items.forEach(p => cards.appendChild(crearTarjeta(p)));
 
-    const precio = document.createElement("p");
-    precio.className = "price";
-    precio.textContent = formatPrecio(p.precio);
-
-    body.append(tag, nombre, precio);
-    card.append(img, body);
-
-    card.addEventListener("click", () => abrirModal(p));
-    card.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        abrirModal(p);
-      }
-    });
-    grid.appendChild(card);
+    section.append(titulo, cards);
+    grid.appendChild(section);
   });
 }
 

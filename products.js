@@ -57,8 +57,8 @@ const PRODUCTOS = [
   },
   {
     "id": 8,
-    "nombre": "Brazalete Calado de Plata",
-    "categoria": "Plata",
+    "nombre": "Brazalete Calado de Acero",
+    "categoria": "Acero",
     "precio": null,
     "descripcion": "Brazalete rígido de plata con diseño calado de círculos entrelazados.",
     "imagen": "img/p08.jpg"
@@ -106,7 +106,7 @@ const PRODUCTOS = [
   {
     "id": 14,
     "nombre": "Set Leopardo",
-    "categoria": "Joyas",
+    "categoria": "Oro",
     "precio": null,
     "descripcion": "Set de collar y aretes con dijes cuadrados de estampado leopardo en tono dorado.",
     "imagen": "img/p14.jpg"
@@ -218,7 +218,7 @@ const PRODUCTOS = [
   {
     "id": 28,
     "nombre": "Anillo Calado",
-    "categoria": "Plata",
+    "categoria": "Acero",
     "precio": null,
     "descripcion": "Anillo de plata con diseño calado de eslabones entrelazados.",
     "imagen": "img/p28.jpg"
@@ -298,7 +298,7 @@ const PRODUCTOS = [
   {
     "id": 38,
     "nombre": "Collar Mariposa Negra",
-    "categoria": "Plata",
+    "categoria": "Acero",
     "precio": null,
     "descripcion": "Collar de cadena plateada con colgante de mariposa negra de borde plateado.",
     "imagen": "img/p38.jpg"
