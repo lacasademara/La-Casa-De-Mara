@@ -1,4 +1,4 @@
-const WA_NUMBER = "50767505865"; // +507 6750-5865
+const WA_NUMBER = "50768469504"; // +507 6846-9504
 
 const CATEGORIAS = ["Joyas", "Oro", "Plata", "Acero", "Relojes"];
 
