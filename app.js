@@ -121,7 +121,7 @@ function abrirModal(p) {
   document.getElementById("modal-desc").textContent = p.descripcion;
 
   const detalle = p.precio == null ? "" : ` (${formatPrecio(p.precio)})`;
-  const msg = encodeURIComponent(`Hola Maribel, quiero pedir: *${p.nombre}*${detalle}`);
+  const msg = encodeURIComponent(`Hola La Casita de Mara, quiero pedir: *${p.nombre}*${detalle}`);
   document.getElementById("modal-wa").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
 
   document.getElementById("modal").showModal();
